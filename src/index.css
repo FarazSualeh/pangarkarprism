@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F5F0E7;
+    color: #243323;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-serif-luxury {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-brand-title {
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Custom delicate luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CCA8;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B08A45;
+}
+
+/* Luxury card glow and subtle border */
+.boutique-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(176, 138, 69, 0.18);
+  box-shadow: 0 4px 20px -2px rgba(36, 51, 35, 0.04);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.boutique-card:hover {
+  border-color: rgba(176, 138, 69, 0.45);
+  box-shadow: 0 12px 30px -4px rgba(36, 51, 35, 0.10);
+  transform: translateY(-2px);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #B08A45 0%, #D8BE7D 50%, #8E682B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.prism-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.prism-divider::before,
+.prism-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(176, 138, 69, 0.3), transparent);
+}
+
+.customization-shell {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(216, 190, 125, 0.14), transparent 28rem),
+    radial-gradient(circle at 88% 22%, rgba(36, 51, 35, 0.06), transparent 25rem);
+}
+
+.customization-form > div {
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px -18px rgba(36, 51, 35, 0.28);
+  transition: box-shadow 240ms ease, transform 240ms ease, border-color 240ms ease;
+}
+
+.customization-form > div:hover {
+  border-color: rgba(176, 138, 69, 0.42);
+  box-shadow: 0 18px 38px -20px rgba(36, 51, 35, 0.32);
+}
+
+.customization-form input,
+.customization-form select,
+.customization-form textarea {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.customization-form input:focus,
+.customization-form select:focus,
+.customization-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(176, 138, 69, 0.12);
+  background-color: #fffdfa;
+}
