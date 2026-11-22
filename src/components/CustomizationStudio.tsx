@@ -17,6 +17,7 @@ import {
 import { ProductCategory, CustomEnquiryForm } from '../types';
 import { productCategories } from '../data/products';
 import { siteConfig } from '../data/siteConfig';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface CustomizationStudioProps {
   onSubmitEnquiry: (enquiry: CustomEnquiryForm) => void;
@@ -722,6 +723,7 @@ export const CustomizationStudio: React.FC<CustomizationStudioProps> = ({
                     onChange={() => setPreferredContact('whatsapp')}
                     className="accent-gold-600"
                   />
+                  <WhatsAppIcon className="h-4 w-4" />
                   <span>WhatsApp Concierge</span>
                 </label>
                 <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-forest-800">

@@ -41,43 +41,40 @@ interface AppProps {
 export const App: React.FC<AppProps> = ({ initialTab = 'home' }) => {
   const [activeTab, setActiveTab] = useState<ActiveTab>(initialTab);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   // Live editable Site Config with LocalStorage persistence
-  const [siteData, setSiteData] = useState(() => {
-    try {
-      const saved = typeof window !== 'undefined' ? localStorage.getItem('ppb_custom_site_config') : null;
-      return saved ? JSON.parse(saved) : defaultSiteConfig;
-    } catch {
-      return defaultSiteConfig;
-    }
-  });
+  const [siteData, setSiteData] = useState(defaultSiteConfig);
 
   // Live editable Products with LocalStorage persistence
-  const [productList, setProductList] = useState<Product[]>(() => {
-    try {
-      const saved = typeof window !== 'undefined' ? localStorage.getItem('ppb_custom_products') : null;
-      return saved ? JSON.parse(saved) : defaultProducts;
-    } catch {
-      return defaultProducts;
-    }
-  });
+  const [productList, setProductList] = useState<Product[]>(defaultProducts);
 
-  const [likedIds, setLikedIds] = useState<string[]>(() => {
-    try {
-      const saved = typeof window !== 'undefined' ? localStorage.getItem('ppb_liked_works') : null;
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [likedIds, setLikedIds] = useState<string[]>([]);
 
   useEffect(() => {
+    try {
+      const savedSite = localStorage.getItem('ppb_custom_site_config');
+      const savedProducts = localStorage.getItem('ppb_custom_products');
+      const savedLiked = localStorage.getItem('ppb_liked_works');
+
+      if (savedSite) setSiteData(JSON.parse(savedSite));
+      if (savedProducts) setProductList(JSON.parse(savedProducts));
+      if (savedLiked) setLikedIds(JSON.parse(savedLiked));
+    } catch (error) {
+      console.warn('LocalStorage error:', error);
+    } finally {
+      setIsHydrated(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
     try {
       localStorage.setItem('ppb_liked_works', JSON.stringify(likedIds));
     } catch (e) {
       console.warn('LocalStorage error:', e);
     }
-  }, [likedIds]);
+  }, [isHydrated, likedIds]);
 
   const handleToggleLiked = (productId: string) => {
     setLikedIds((previous) =>
@@ -141,22 +138,25 @@ export const App: React.FC<AppProps> = ({ initialTab = 'home' }) => {
   }, []);
 
   // Cart State with LocalStorage persistence
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    try {
-      const saved = typeof window !== 'undefined' ? localStorage.getItem('ppb_boutique_cart') : null;
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [cart, setCart] = useState<CartItem[]>([]);
 
   useEffect(() => {
+    try {
+      const savedCart = localStorage.getItem('ppb_boutique_cart');
+      if (savedCart) setCart(JSON.parse(savedCart));
+    } catch (error) {
+      console.warn('LocalStorage error:', error);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
     try {
       localStorage.setItem('ppb_boutique_cart', JSON.stringify(cart));
     } catch (e) {
       console.warn('LocalStorage error:', e);
     }
-  }, [cart]);
+  }, [isHydrated, cart]);
 
   const handleSaveSiteData = async (newData: any) => {
     setSiteData(newData);

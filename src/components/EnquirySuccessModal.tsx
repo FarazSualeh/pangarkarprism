@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle2, Sparkles, MessageSquare, Mail, X, ArrowRight, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Sparkles, Mail, X, ArrowRight, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { CustomEnquiryForm } from '../types';
 import { siteConfig } from '../data/siteConfig';
 
@@ -88,7 +89,7 @@ export const EnquirySuccessModal: React.FC<EnquirySuccessModalProps> = ({
               onClick={handleWhatsAppShare}
               className="w-full py-3.5 px-4 bg-[#1E3B2B] text-ivory-100 rounded-lg text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 hover:bg-forest-950 transition-colors shadow-sm"
             >
-              <MessageSquare className="w-4 h-4 text-gold-400" />
+              <WhatsAppIcon className="h-5 w-5" />
               <span>Connect Immediately on WhatsApp</span>
             </button>
 

@@ -122,6 +122,8 @@ Set:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.example
+# Set to true only when x-forwarded-for/x-real-ip are written by your trusted reverse proxy.
+TRUST_PROXY=true
 ```
 
 For a production deployment:

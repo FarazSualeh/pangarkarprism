@@ -37,8 +37,6 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
   onResetToDefaults,
   onSaveState,
 }) => {
-  if (!isOpen) return null;
-
   const [activeTab, setActiveTab] = useState<'info' | 'products' | 'revisions' | 'enquiries'>('info');
   const [formData, setFormData] = useState(JSON.parse(JSON.stringify(siteData)));
   const [editableProducts, setEditableProducts] = useState<Product[]>(
@@ -54,6 +52,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
   const [revisions, setRevisions] = useState<any[]>([]);
   const [enquiries, setEnquiries] = useState<any[]>([]);
   const [deletedProduct, setDeletedProduct] = useState<Product | null>(null);
+
+  if (!isOpen) return null;
 
   // Selected product being edited
   const currentProduct = editableProducts.find((p) => p.id === selectedProductId);
@@ -158,7 +158,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
       price: 15000,
       shortDescription: 'Handcrafted pure artisan textile with delicate detailing.',
       description: 'Exclusive boutique piece crafted with time-honored artisanal precision.',
-      images: ['/assets/1793027782901.png'],
+      images: ['/assets/Red Anarkali.png'],
       sizes: ['Standard'],
       colors: [{ name: 'Deep Forest', hex: '#243323' }],
       leadTime: 'Ready to Ship • Dispatches in 24 Hours',

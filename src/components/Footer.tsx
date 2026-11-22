@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUp, Sparkles, Instagram, Facebook, Globe, Shield, FileText } from 'lucide-react';
+import { ArrowUp, Instagram, Facebook, Globe, Shield, FileText } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { siteConfig } from '../data/siteConfig';
 import { ActiveTab } from '../types';
 
@@ -91,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({
                 className="w-9 h-9 rounded-full bg-forest-900 border border-forest-700 flex items-center justify-center text-ivory-200 hover:text-gold-400 hover:border-gold-500 transition-colors"
                 aria-label="WhatsApp Concierge"
               >
-                <Sparkles className="w-4 h-4" />
+                <WhatsAppIcon className="h-5 w-5" />
               </a>
             </div>
           </div>

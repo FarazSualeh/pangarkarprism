@@ -69,8 +69,8 @@ export const CollectedWorks: React.FC<CollectedWorksProps> = ({
                 <Heart className="w-4 h-4" fill={likedIds.includes(product.id) ? 'currentColor' : 'none'} />
               </button>
               <figcaption className="px-4 py-4 text-center">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-forest-500 mb-1">
-                  Signature Work {String(index + 1).padStart(2, '0')}
+                <p className="text-[11px] uppercase tracking-[0.12em] text-forest-500 mb-1">
+                  {product.name}
                 </p>
                 <p className="text-xs uppercase tracking-[0.18em] font-semibold text-gold-600">
                   Sold Out

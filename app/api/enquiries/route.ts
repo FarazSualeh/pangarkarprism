@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { ensureDataDirs, enquiriesFile, readJson, requireAdmin, writeJson } from '../../../lib/server/adminStore';
+import { ensureDataDirs, enquiriesFile, readJson, rateLimitKey, requireAdmin, updateJson } from '../../../lib/server/adminStore';
 
 interface EnquiryRecord {
   id: string;
@@ -13,9 +13,7 @@ interface EnquiryRecord {
 const submissionAttempts = new Map<string, { count: number; resetAt: number }>();
 
 function submissionAllowed(request: NextRequest) {
-  const key = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-    || request.headers.get('x-real-ip')
-    || 'unknown';
+  const key = rateLimitKey(request);
   const now = Date.now();
   const entry = submissionAttempts.get(key);
   if (!entry || entry.resetAt < now) {
@@ -54,8 +52,7 @@ export async function POST(request: NextRequest) {
     status: 'new',
     data: body,
   };
-  const existing = await readJson<EnquiryRecord[]>(enquiriesFile, []);
-  await writeJson(enquiriesFile, [record, ...existing].slice(0, 1000));
+  await updateJson<EnquiryRecord[]>(enquiriesFile, [], (existing) => [record, ...existing].slice(0, 1000));
   return NextResponse.json({ reference });
 }
 
@@ -68,8 +65,8 @@ export async function PATCH(request: NextRequest) {
   if (!body?.id || !body.status || !['new', 'reviewed', 'closed'].includes(body.status)) {
     return NextResponse.json({ error: 'Invalid status update.' }, { status: 400 });
   }
-  const existing = await readJson<EnquiryRecord[]>(enquiriesFile, []);
-  const updated = existing.map((entry) => entry.id === body.id ? { ...entry, status: body.status as EnquiryRecord['status'] } : entry);
-  await writeJson(enquiriesFile, updated);
+  await updateJson<EnquiryRecord[]>(enquiriesFile, [], (existing) =>
+    existing.map((entry) => entry.id === body.id ? { ...entry, status: body.status as EnquiryRecord['status'] } : entry)
+  );
   return NextResponse.json({ updated: true });
 }

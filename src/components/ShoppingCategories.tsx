@@ -38,8 +38,8 @@ export const ShoppingCategories: React.FC<ShoppingCategoriesProps> = ({
             {/* Image Container with Editorial Aspect Ratio */}
             <div className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-ivory-100">
               <img
-                src="/assets/1793027791603.png"
-                alt="Pangarkar Prism ready-made artisan work"
+                src="/assets/Geometric Printed Kurta Set with Dupatta.png"
+                alt="Geometric printed kurta set with dupatta"
                 loading="lazy"
                 className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
               />
@@ -75,8 +75,8 @@ export const ShoppingCategories: React.FC<ShoppingCategoriesProps> = ({
             {/* Image Container with Editorial Aspect Ratio */}
             <div className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-ivory-100">
               <img
-                src="/assets/1793433654131.png"
-                alt="Pangarkar Prism bespoke customized creation"
+                src="/assets/Teal Kurti Set with Printed Dupatta.png"
+                alt="Teal kurti set with printed dupatta"
                 loading="lazy"
                 className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
               />

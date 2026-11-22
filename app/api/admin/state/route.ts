@@ -4,7 +4,7 @@ import {
   readJson,
   requireAdmin,
   stateFile,
-  writeJson,
+  updateJson,
 } from '../../../../lib/server/adminStore';
 import { products as defaultProducts } from '../../../../src/data/products';
 import { siteConfig as defaultSiteConfig } from '../../../../src/data/siteConfig';
@@ -22,14 +22,18 @@ interface BoutiqueState {
   }>;
 }
 
+class RevisionNotFoundError extends Error {}
+
+const defaultState: BoutiqueState = {
+  site: defaultSiteConfig,
+  products: defaultProducts,
+  revision: 0,
+  updatedAt: new Date(0).toISOString(),
+  history: [],
+};
+
 async function getState(): Promise<BoutiqueState> {
-  return readJson<BoutiqueState>(stateFile, {
-    site: defaultSiteConfig,
-    products: defaultProducts,
-    revision: 0,
-    updatedAt: new Date(0).toISOString(),
-    history: [],
-  });
+  return readJson<BoutiqueState>(stateFile, defaultState);
 }
 
 export async function GET(request: NextRequest) {
@@ -55,54 +59,54 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Boutique update is too large.' }, { status: 413 });
   }
 
-  const current = await getState();
-
-  if (body.action === 'reset') {
-    const resetState: BoutiqueState = {
-      site: defaultSiteConfig,
-      products: defaultProducts,
-      revision: current.revision + 1,
-      updatedAt: new Date().toISOString(),
-      history: [
-        ...current.history,
-        { revision: current.revision, updatedAt: current.updatedAt, site: current.site, products: current.products },
-      ].slice(-20),
-    };
-    await writeJson(stateFile, resetState);
-    return NextResponse.json(resetState);
-  }
-
-  if (body.action === 'restore') {
-    const found = current.history.find((entry) => entry.revision === body.revision);
-    if (!found) return NextResponse.json({ error: 'Revision not found.' }, { status: 404 });
-    const restored: BoutiqueState = {
-      site: found.site,
-      products: found.products,
-      revision: current.revision + 1,
-      updatedAt: new Date().toISOString(),
-      history: [
-        ...current.history,
-        { revision: current.revision, updatedAt: current.updatedAt, site: current.site, products: current.products },
-      ].slice(-20),
-    };
-    await writeJson(stateFile, restored);
-    return NextResponse.json(restored);
-  }
-
   if (!body.site || !Array.isArray(body.products)) {
-    return NextResponse.json({ error: 'Site and product data are required.' }, { status: 400 });
+    if (body.action !== 'reset' && body.action !== 'restore') {
+      return NextResponse.json({ error: 'Site and product data are required.' }, { status: 400 });
+    }
   }
 
-  const nextState: BoutiqueState = {
-    site: body.site,
-    products: body.products,
-    revision: current.revision + 1,
-    updatedAt: new Date().toISOString(),
-    history: [
-      ...current.history,
-      { revision: current.revision, updatedAt: current.updatedAt, site: current.site, products: current.products },
-    ].slice(-20),
-  };
-  await writeJson(stateFile, nextState);
-  return NextResponse.json(nextState);
+  try {
+    const nextState = await updateJson<BoutiqueState>(stateFile, defaultState, (current) => {
+      const history = [
+        ...current.history,
+        { revision: current.revision, updatedAt: current.updatedAt, site: current.site, products: current.products },
+      ].slice(-20);
+
+      if (body.action === 'reset') {
+        return {
+          site: defaultSiteConfig,
+          products: defaultProducts,
+          revision: current.revision + 1,
+          updatedAt: new Date().toISOString(),
+          history,
+        };
+      }
+
+      if (body.action === 'restore') {
+        const found = current.history.find((entry) => entry.revision === body.revision);
+        if (!found) throw new RevisionNotFoundError();
+        return {
+          site: found.site,
+          products: found.products,
+          revision: current.revision + 1,
+          updatedAt: new Date().toISOString(),
+          history,
+        };
+      }
+
+      return {
+        site: body.site!,
+        products: body.products!,
+        revision: current.revision + 1,
+        updatedAt: new Date().toISOString(),
+        history,
+      };
+    });
+    return NextResponse.json(nextState);
+  } catch (error) {
+    if (error instanceof RevisionNotFoundError) {
+      return NextResponse.json({ error: 'Revision not found.' }, { status: 404 });
+    }
+    throw error;
+  }
 }

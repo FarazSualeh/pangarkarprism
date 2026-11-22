@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, ShoppingBag, ShieldCheck, CheckCircle2, MessageSquare, ArrowRight } from 'lucide-react';
+import { X, ShoppingBag, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { CartItem } from '../types';
 import { siteConfig } from '../data/siteConfig';
 
@@ -16,8 +17,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   items,
   onOrderCompleted,
 }) => {
-  if (!isOpen) return null;
-
   const [customer, setCustomer] = useState({
     name: '',
     email: '',
@@ -28,6 +27,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const [submitted, setSubmitted] = useState(false);
   const [orderRef, setOrderRef] = useState('');
+
+  if (!isOpen) return null;
 
   const subtotal = items.reduce(
     (total, item) => total + item.product.price * item.quantity,
@@ -220,7 +221,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 onClick={handleWhatsAppSend}
                 className="w-full py-3.5 px-4 bg-[#1E3B2B] text-ivory-100 rounded-lg text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 hover:bg-forest-950 transition-colors shadow-sm"
               >
-                <MessageSquare className="w-4 h-4 text-gold-400" />
+                <WhatsAppIcon className="h-5 w-5" />
                 <span>Transmit Order to WhatsApp Concierge</span>
               </button>
 

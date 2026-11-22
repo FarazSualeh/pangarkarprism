@@ -16,14 +16,58 @@ export async function ensureDir(directory: string) {
 export async function readJson<T>(file: string, fallback: T): Promise<T> {
   try {
     return JSON.parse(await fs.readFile(file, 'utf8')) as T;
-  } catch {
-    return fallback;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return fallback;
+    throw error;
   }
 }
 
 export async function writeJson(file: string, value: unknown) {
   await ensureDir(path.dirname(file));
-  await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+  const temporaryFile = `${file}.${crypto.randomUUID()}.tmp`;
+  try {
+    await fs.writeFile(temporaryFile, `${JSON.stringify(value, null, 2)}\n`, {
+      encoding: 'utf8',
+      mode: 0o600,
+    });
+    await fs.rename(temporaryFile, file);
+  } catch (error) {
+    await fs.rm(temporaryFile, { force: true }).catch(() => undefined);
+    throw error;
+  }
+}
+
+const writeLocks = new Map<string, Promise<void>>();
+
+export async function updateJson<T>(
+  file: string,
+  fallback: T,
+  updater: (current: T) => T | Promise<T>,
+): Promise<T> {
+  const previous = writeLocks.get(file) || Promise.resolve();
+  let release!: () => void;
+  const currentLock = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  writeLocks.set(file, currentLock);
+
+  await previous;
+  try {
+    const current = await readJson(file, fallback);
+    const next = await updater(current);
+    await writeJson(file, next);
+    return next;
+  } finally {
+    release();
+    if (writeLocks.get(file) === currentLock) writeLocks.delete(file);
+  }
+}
+
+export function rateLimitKey(request: NextRequest) {
+  if (process.env.TRUST_PROXY !== 'true') return 'untrusted-client';
+  return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+    || request.headers.get('x-real-ip')
+    || 'unknown';
 }
 
 export interface AdminConfig {

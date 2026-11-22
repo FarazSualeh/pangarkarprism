@@ -7,16 +7,16 @@ import {
   constantTimeEqual,
   signSession,
   requireAdmin,
-  writeJson,
+  rateLimitKey,
+  updateJson,
   authFile,
+  AdminConfig,
 } from '../../../../lib/server/adminStore';
 
 const loginAttempts = new Map<string, { count: number; resetAt: number }>();
 
 function clientKey(request: NextRequest) {
-  return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-    || request.headers.get('x-real-ip')
-    || 'unknown';
+  return rateLimitKey(request);
 }
 
 function loginAllowed(request: NextRequest) {
@@ -65,9 +65,12 @@ export async function POST(request: NextRequest) {
       secret: crypto.randomBytes(48).toString('base64'),
       createdAt: new Date().toISOString(),
     };
-    await writeJson(authFile, nextConfig);
+    const savedConfig = await updateJson<AdminConfig | null>(authFile, null, (current) => current || nextConfig);
+    if (!savedConfig || savedConfig !== nextConfig) {
+      return NextResponse.json({ error: 'Admin password is already configured.' }, { status: 409 });
+    }
     const response = NextResponse.json({ configured: true, authenticated: true });
-    response.cookies.set('ppb_admin_session', signSession(nextConfig.secret), {
+    response.cookies.set('ppb_admin_session', signSession(savedConfig.secret), {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',

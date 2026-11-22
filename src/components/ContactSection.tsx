@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Clock, Send, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { siteConfig } from '../data/siteConfig';
 
 export const ContactSection: React.FC = () => {
@@ -90,7 +91,7 @@ export const ContactSection: React.FC = () => {
                   onClick={openWhatsApp}
                   className="w-full py-3.5 px-4 bg-[#1E3B2B] text-ivory-100 rounded-lg text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2.5 hover:bg-forest-950 transition-colors shadow-sm"
                 >
-                  <MessageSquare className="w-4 h-4 text-gold-400" />
+                  <WhatsAppIcon className="h-5 w-5" />
                   <span>Chat on WhatsApp Concierge</span>
                 </button>
               </div>

@@ -15,9 +15,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   products,
   onSelectProduct,
 }) => {
-  if (!isOpen) return null;
-
   const [query, setQuery] = useState('');
+
+  if (!isOpen) return null;
 
   const filtered = query.trim() === ''
     ? []

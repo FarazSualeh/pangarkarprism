@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, MessageCircle, Palette, Users } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const CollaborationSection: React.FC = () => {
   const openWhatsApp = () => {
@@ -52,6 +53,7 @@ export const CollaborationSection: React.FC = () => {
             onClick={openWhatsApp}
             className="inline-flex items-center gap-3 border border-gold-400 bg-gold-500 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-forest-950 transition-colors hover:bg-gold-300"
           >
+            <WhatsAppIcon className="h-4 w-4" />
             <span>Explore a Collaboration</span>
             <ArrowRight className="h-4 w-4" />
           </button>

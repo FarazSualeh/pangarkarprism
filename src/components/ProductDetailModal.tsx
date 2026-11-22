@@ -21,17 +21,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onAddToCart,
   onOpenCustomStudio,
 }) => {
-  if (!product) return null;
-
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [selectedSize, setSelectedSize] = useState(product.sizes[0] || 'Standard');
-  const [selectedColor, setSelectedColor] = useState<ProductColor>(product.colors[0]);
+  const [selectedSize, setSelectedSize] = useState(product?.sizes[0] || 'Standard');
+  const [selectedColor, setSelectedColor] = useState<ProductColor | undefined>(product?.colors[0]);
   const [customMonogram, setCustomMonogram] = useState('');
   const [customNote, setCustomNote] = useState('');
   const [addedSuccess, setAddedSuccess] = useState(false);
 
+  if (!product) return null;
+
   const isCustom = product.type === 'customized';
   const isSoldOut = product.isSoldOut;
+  const effectiveSelectedColor = selectedColor ?? product.colors[0];
 
   const formatPrice = (amount: number) => {
     return new Intl.NumberFormat('en-IN', {
@@ -46,7 +47,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     onAddToCart(
       product,
       selectedSize,
-      selectedColor,
+      effectiveSelectedColor,
       customMonogram.trim() || undefined,
       customNote.trim() || undefined
     );
@@ -174,7 +175,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {/* Color Selection */}
               <div className="mb-5">
                 <label className="block text-xs uppercase tracking-wider font-semibold text-forest-800 mb-2">
-                  Color Shade: <span className="font-normal text-gold-600">{selectedColor.name}</span>
+                  Color Shade: <span className="font-normal text-gold-600">{effectiveSelectedColor.name}</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {product.colors.map((color, idx) => (
@@ -183,7 +184,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       type="button"
                       onClick={() => setSelectedColor(color)}
                       className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs transition-all ${
-                        selectedColor.name === color.name
+                        effectiveSelectedColor.name === color.name
                           ? 'border-gold-500 bg-gold-50/50 text-forest-900 font-semibold ring-1 ring-gold-500'
                           : 'border-sand bg-white text-forest-700 hover:border-gold-300'
                       }`}

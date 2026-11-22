@@ -91,8 +91,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="relative rounded-xl overflow-hidden shadow-2xl bg-white border border-sand">
                 <div className="aspect-[4/5] overflow-hidden relative">
                   <img
-                    src="/assets/1793027782901.png"
-                    alt="Pangarkar Prism Handcrafted Festive Collection"
+                    src="/assets/Red Anarkali.png"
+                    alt="Red Anarkali with floral detailing"
                     fetchPriority="high"
                     className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
                   />
