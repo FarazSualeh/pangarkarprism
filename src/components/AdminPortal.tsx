@@ -459,7 +459,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
                 <h3 className="font-serif text-lg text-forest-900 mb-4 pb-2 border-b border-sand">
                   Social Media Links
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs uppercase tracking-wider font-semibold text-forest-800 mb-1">
                       Instagram Profile URL:
@@ -480,18 +480,6 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
                       type="text"
                       value={formData.social.pinterest}
                       onChange={(e) => handleInfoChange('social', 'pinterest', e.target.value)}
-                      className="w-full px-3 py-2 bg-ivory-100 border border-sand rounded text-xs text-forest-900 focus:outline-none focus:border-gold-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs uppercase tracking-wider font-semibold text-forest-800 mb-1">
-                      Facebook Page URL:
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.social.facebook}
-                      onChange={(e) => handleInfoChange('social', 'facebook', e.target.value)}
                       className="w-full px-3 py-2 bg-ivory-100 border border-sand rounded text-xs text-forest-900 focus:outline-none focus:border-gold-500"
                     />
                   </div>

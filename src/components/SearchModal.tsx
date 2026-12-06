@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Search, X, Sparkles, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import { Product } from '../types';
 
 interface SearchModalProps {
@@ -108,8 +109,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   }}
                   className="flex items-center gap-4 p-3 rounded-xl hover:bg-ivory-100 transition-colors cursor-pointer border border-transparent hover:border-sand group"
                 >
-                  <div className="w-14 h-16 rounded-lg overflow-hidden bg-ivory-200 flex-shrink-0">
-                    <img src={item.images[0]} alt={`${item.name} by Pangarkar Prism`} loading="lazy" className="w-full h-full object-cover" />
+                  <div className="relative w-14 h-16 rounded-lg overflow-hidden bg-ivory-200 flex-shrink-0">
+                    <Image src={item.images[0]} alt={`${item.name} by Pangarkar Prism`} fill sizes="56px" className="object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">

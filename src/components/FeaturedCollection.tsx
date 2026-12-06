@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, Eye, ShoppingBag, SlidersHorizontal, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import { Product, ProductType } from '../types';
 
 interface FeaturedCollectionProps {
@@ -85,24 +86,26 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
           {filteredProducts.map((product) => {
             const isCustom = product.type === 'customized';
             const isSoldOut = product.isSoldOut;
             return (
-              <div
+              <article
                 key={product.id}
-                className="boutique-card rounded-xl overflow-hidden flex flex-col group cursor-pointer"
-                onClick={() => onSelectProduct(product)}
+                className="boutique-card rounded-xl overflow-hidden flex flex-col group"
               >
                 {/* Product Image Area */}
-                <div className="relative aspect-[4/5] overflow-hidden bg-ivory-100">
-                  <img
-                    src={product.images[0]}
-                    alt={product.imageAlts?.[0] || product.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
+                <div className="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-ivory-100">
+                  <button type="button" onClick={() => onSelectProduct(product)} aria-label={`View details for ${product.name}`} className="relative block h-full w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold-500">
+                    <Image
+                      src={product.images[0]}
+                      alt={product.imageAlts?.[0] || product.name}
+                      fill
+                      sizes="(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 33vw"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </button>
 
                   {/* Badge: Ready-Made vs Customized */}
                   <div className="absolute top-3 left-3">
@@ -130,14 +133,11 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
                   </div>
 
                   {/* Quick Action Overlay on Desktop Hover */}
-                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                  <div className="hidden sm:flex absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 items-center justify-center gap-3">
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectProduct(product);
-                      }}
-                      className="px-4 py-2 bg-white text-forest-900 text-xs uppercase tracking-wider font-semibold rounded shadow-md hover:bg-gold-50 flex items-center gap-1.5 transition-colors"
+                      onClick={() => onSelectProduct(product)}
+                      className="px-4 py-2 bg-white text-forest-900 text-xs uppercase tracking-wider font-semibold rounded shadow-md hover:bg-gold-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 flex items-center gap-1.5 transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5 text-gold-600" />
                       <span>View Details</span>
@@ -145,11 +145,8 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
                     {!isCustom && !isSoldOut && (
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onAddToCart(product, product.sizes[0] || 'Standard');
-                        }}
-                        className="px-4 py-2 bg-forest-900 text-ivory-100 text-xs uppercase tracking-wider font-semibold rounded shadow-md hover:bg-forest-800 flex items-center gap-1.5 transition-colors border border-gold-500/40"
+                        onClick={() => onAddToCart(product, product.sizes[0] || 'Standard')}
+                        className="px-4 py-2 bg-forest-900 text-ivory-100 text-xs uppercase tracking-wider font-semibold rounded shadow-md hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 flex items-center gap-1.5 transition-colors border border-gold-500/40"
                       >
                         <ShoppingBag className="w-3.5 h-3.5 text-gold-400" />
                         <span>Add</span>
@@ -159,10 +156,10 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
                 </div>
 
                 {/* Card Content Area */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
+                <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Color Swatch Dots */}
-                    <div className="flex items-center gap-1.5 mb-2.5">
+                    <div className="hidden sm:flex items-center gap-1.5 mb-2.5">
                       {product.colors.map((color, i) => (
                         <span
                           key={i}
@@ -177,19 +174,19 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
                     </div>
 
                     {/* Product Name */}
-                    <h3 className="font-serif text-xl text-forest-900 group-hover:text-gold-600 transition-colors line-clamp-1 mb-1">
+                    <h3 className="font-serif text-sm sm:text-xl text-forest-900 group-hover:text-gold-600 transition-colors line-clamp-2 sm:line-clamp-1 mb-1">
                       {product.name}
                     </h3>
 
                     {/* Short Description */}
-                    <p className="text-xs text-forest-600 line-clamp-2 leading-relaxed mb-4 font-light">
+                    <p className="hidden sm:block text-xs text-forest-600 line-clamp-2 leading-relaxed mb-4 font-light">
                       {product.shortDescription}
                     </p>
                   </div>
 
                   <div>
                     {/* Sizes available preview */}
-                    <div className="flex flex-wrap gap-1.5 mb-3">
+                    <div className="hidden sm:flex flex-wrap gap-1.5 mb-3">
                       {product.sizes.slice(0, 3).map((size, idx) => (
                         <span
                           key={idx}
@@ -206,10 +203,10 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
                     </div>
 
                     {/* Price & Action Button */}
-                    <div className="pt-3 border-t border-sand/60 flex items-center justify-between">
+                    <div className="pt-2 sm:pt-3 border-t border-sand/60 flex flex-wrap items-center justify-between gap-2">
                       {!isSoldOut ? (
                         <div>
-                          <span className="text-lg font-serif font-semibold text-forest-900">
+                          <span className="text-sm sm:text-lg font-serif font-semibold text-forest-900">
                             {formatPrice(product.price)}
                           </span>
                           {product.originalPrice && (
@@ -234,11 +231,8 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
                       ) : isCustom ? (
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onSelectProduct(product);
-                          }}
-                          className="text-xs uppercase tracking-wider font-semibold text-gold-600 group-hover:text-gold-700 flex items-center gap-1"
+                          onClick={() => onSelectProduct(product)}
+                          className="text-xs uppercase tracking-wider font-semibold text-gold-600 group-hover:text-gold-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 flex items-center gap-1"
                         >
                           <span>Customize</span>
                           <Sparkles className="w-3.5 h-3.5" />
@@ -246,11 +240,8 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
                       ) : (
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onAddToCart(product, product.sizes[0] || 'Standard');
-                          }}
-                          className="text-xs uppercase tracking-wider font-semibold text-forest-800 hover:text-gold-600 flex items-center gap-1"
+                          onClick={() => onAddToCart(product, product.sizes[0] || 'Standard')}
+                          className="text-xs uppercase tracking-wider font-semibold text-forest-800 hover:text-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 flex items-center gap-1"
                         >
                           <span>Add to Bag</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -259,7 +250,7 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, ShoppingBag, Trash2, Plus, Minus, ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
+import Image from 'next/image';
 import { CartItem } from '../types';
 import { siteConfig } from '../data/siteConfig';
 
@@ -83,11 +84,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 className="bg-white rounded-xl border border-sand p-4 shadow-sm flex gap-4"
               >
                 {/* Thumbnail */}
-                <div className="w-20 h-24 rounded-lg overflow-hidden bg-ivory-200 border border-sand flex-shrink-0">
-                  <img
+                <div className="relative w-20 h-24 rounded-lg overflow-hidden bg-ivory-200 border border-sand flex-shrink-0">
+                  <Image
                     src={item.product.images[0]}
                     alt={item.product.name}
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="80px"
+                    className="object-cover"
                   />
                 </div>
 

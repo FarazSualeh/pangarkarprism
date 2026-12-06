@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Sparkles, ShoppingBag, SlidersHorizontal } from 'lucide-react';
+import Image from 'next/image';
 
 interface ShoppingCategoriesProps {
   onExploreReadyMade: () => void;
@@ -36,19 +37,20 @@ export const ShoppingCategories: React.FC<ShoppingCategoriesProps> = ({
           {/* Card 1: Ready-Made Collection */}
           <div className="group relative rounded-2xl overflow-hidden bg-white border border-sand shadow-luxury hover:shadow-luxury-hover transition-all duration-500 flex flex-col justify-between">
             {/* Image Container with Editorial Aspect Ratio */}
-            <div className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-ivory-100">
-              <img
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-ivory-100">
+              <Image
                 src="/assets/Geometric Printed Kurta Set with Dupatta.png"
                 alt="Geometric printed kurta set with dupatta"
-                loading="lazy"
-                className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
               
             </div>
 
             {/* Content Area */}
-            <div className="p-8 sm:p-10 flex-1 flex flex-col justify-between">
+            <div className="p-6 sm:p-10 flex-1 flex flex-col justify-between">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-serif text-forest-900 mb-3 group-hover:text-gold-600 transition-colors">
                   Ready-Made Collection
@@ -73,12 +75,13 @@ export const ShoppingCategories: React.FC<ShoppingCategoriesProps> = ({
           {/* Card 2: Customized Creations */}
           <div className="group relative rounded-2xl overflow-hidden bg-white border border-gold-400/50 shadow-luxury hover:shadow-luxury-hover transition-all duration-500 flex flex-col justify-between">
             {/* Image Container with Editorial Aspect Ratio */}
-            <div className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-ivory-100">
-              <img
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-ivory-100">
+              <Image
                 src="/assets/Teal Kurti Set with Printed Dupatta.png"
                 alt="Teal kurti set with printed dupatta"
-                loading="lazy"
-                className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
               
@@ -92,7 +95,7 @@ export const ShoppingCategories: React.FC<ShoppingCategoriesProps> = ({
             </div>
 
             {/* Content Area */}
-            <div className="p-8 sm:p-10 flex-1 flex flex-col justify-between">
+            <div className="p-6 sm:p-10 flex-1 flex flex-col justify-between">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-serif text-forest-900 mb-3 group-hover:text-gold-600 transition-colors">
                   Customized Creations

@@ -2,12 +2,14 @@ import { Product, ProductCategory } from '../types';
 
 const workDetails: Array<{
   image: string;
+  additionalImages?: string[];
   name: string;
   category: ProductCategory;
   shortDescription: string;
   description: string;
   color: { name: string; hex: string };
   imageAlt: string;
+  additionalImageAlts?: string[];
 }> = [
   {
     image: 'Baby Quilted Bedding Set.png',
@@ -55,6 +57,15 @@ const workDetails: Array<{
     imageAlt: 'Burgundy girls glitter frock with golden motifs',
   },
   {
+    image: 'Cream Floral Printed Straight Kurta Set.png',
+    name: 'Cream Floral Printed Straight Kurta Set',
+    category: 'Ensembles & Kurtas',
+    shortDescription: 'A cream floral straight kurta set with coordinating trousers.',
+    description: 'A graceful cream straight kurta featuring a delicate multicolor floral print and decorative borders, paired with coordinating light trousers.',
+    color: { name: 'Cream and floral', hex: '#e8ddc8' },
+    imageAlt: 'Cream floral printed straight kurta set with matching trousers',
+  },
+  {
     image: 'Floral Kurti.png',
     name: 'Midnight Floral Printed Kurti',
     category: 'Ensembles & Kurtas',
@@ -80,15 +91,6 @@ const workDetails: Array<{
     description: 'A sweet lavender and blush floral frock with airy puff sleeves, a softly gathered skirt, and a flower detail at the waist.',
     color: { name: 'Lavender floral', hex: '#c4add3' },
     imageAlt: 'Girls lavender and pink floral frock with puff sleeves',
-  },
-  {
-    image: "Girls' Printed Flared Frock – Back View.png",
-    name: 'Girls Printed Flared Frock',
-    category: 'Lehengas & Occasionwear',
-    shortDescription: 'A playful printed flared frock with statement sleeves and a back bow.',
-    description: 'A white flared girls frock featuring graphic black motifs, gentle bell sleeves, and a charming tie-back bow that adds shape and detail.',
-    color: { name: 'White and black', hex: '#f0efed' },
-    imageAlt: 'Back view of a white printed girls flared frock with bow',
   },
   {
     image: 'Green Embroidered Kurti Set with Dupatta.png',
@@ -127,6 +129,24 @@ const workDetails: Array<{
     imageAlt: 'Emerald modest floral three-piece set with scarf',
   },
   {
+    image: 'Orange Embroidered Sharara Suit with Dupatta.png',
+    name: 'Orange Embroidered Sharara Suit with Dupatta',
+    category: 'Lehengas & Occasionwear',
+    shortDescription: 'An orange occasion suit with intricate embroidery and a matching dupatta.',
+    description: 'A festive orange suit detailed with gold embroidery and paired with a coordinating dupatta and sharara trousers.',
+    color: { name: 'Orange and gold', hex: '#d8873d' },
+    imageAlt: 'Orange embroidered sharara suit styled with a matching dupatta',
+  },
+  {
+    image: 'Pastel Green Floral Embroidered Suit Set.png',
+    name: 'Pastel Green Floral Embroidered Suit Set',
+    category: 'Ensembles & Kurtas',
+    shortDescription: 'A pastel green embroidered suit set with a matching dupatta.',
+    description: 'A soft pastel green suit with delicate floral embroidery, coordinated trousers, and a sheer matching dupatta finished with gold accents.',
+    color: { name: 'Pastel green', hex: '#a9c5aa' },
+    imageAlt: 'Pastel green floral embroidered suit set with matching dupatta',
+  },
+  {
     image: 'Pearl & Tassel Bridal Bangles.png',
     name: 'Pearl and Tassel Bridal Bangles',
     category: 'Artisan Accessories',
@@ -155,12 +175,14 @@ const workDetails: Array<{
   },
   {
     image: 'Printed Girls Frock.png',
+    additionalImages: ["Girls' Printed Flared Frock – Back View.png"],
     name: 'Printed Girls Flared Frock',
     category: 'Lehengas & Occasionwear',
     shortDescription: 'A white flared girls frock with a playful black graphic print.',
     description: 'A lively white girls frock with an all-over black graphic print, a fitted bodice, flared skirt, and gently ruffled three-quarter sleeves.',
     color: { name: 'White and charcoal', hex: '#f1f0ee' },
     imageAlt: 'White printed girls flared frock with ruffled sleeves',
+    additionalImageAlts: ['Back view of the white printed girls flared frock with bow'],
   },
   {
     image: 'Red Anarkali.png',
@@ -237,7 +259,7 @@ export const products: Product[] = workDetails.map((work, index) => {
     price: 0,
     shortDescription: work.shortDescription,
     description: `${work.description} This sold-out collected work is preserved as a reference for similar bespoke commissions through the Pangarkar Prism studio.`,
-    images: [`/assets/${work.image}`],
+    images: [work.image, ...(work.additionalImages || [])].map((image) => `/assets/${image}`),
     sizes: ['Original commissioned size'],
     colors: [work.color],
     leadTime: 'Sold Out',
@@ -249,7 +271,7 @@ export const products: Product[] = workDetails.map((work, index) => {
     fabricCare: ['Care details vary by commissioned piece'],
     isFeatured: index < 6,
     isSoldOut: true,
-    imageAlts: [work.imageAlt],
+    imageAlts: [work.imageAlt, ...(work.additionalImageAlts || [])],
   };
 });
 

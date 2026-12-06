@@ -1,13 +1,15 @@
 import React from 'react';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart } from 'lucide-react';
+import Image from 'next/image';
 import { Product } from '../types';
+import { buildSimilarDesignWhatsAppUrl } from '../whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface CollectedWorksProps {
   products: Product[];
   likedIds: string[];
   onToggleLiked: (productId: string) => void;
   onSelectProduct: (product: Product) => void;
-  onNavigateToStudio: () => void;
 }
 
 export const CollectedWorks: React.FC<CollectedWorksProps> = ({
@@ -15,7 +17,6 @@ export const CollectedWorks: React.FC<CollectedWorksProps> = ({
   likedIds,
   onToggleLiked,
   onSelectProduct,
-  onNavigateToStudio,
 }) => {
   return (
     <section className="py-16 sm:py-24 bg-ivory-100 border-y border-sand/70">
@@ -44,12 +45,14 @@ export const CollectedWorks: React.FC<CollectedWorksProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectProduct(product)}
-                className="relative block w-full aspect-[4/5] overflow-hidden bg-ivory-200"
+                className="relative block w-full aspect-[4/5] overflow-hidden bg-ivory-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold-500"
               >
-                <img
+                <Image
                   src={product.images[0]}
                   alt={product.imageAlts?.[0] || `Pangarkar Prism completed work ${index + 1}`}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                  fill
+                  sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
+                  className="object-cover object-top transition-transform duration-700 hover:scale-105"
                 />
               </button>
               <button
@@ -58,7 +61,7 @@ export const CollectedWorks: React.FC<CollectedWorksProps> = ({
                   event.stopPropagation();
                   onToggleLiked(product.id);
                 }}
-                className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full border shadow-sm flex items-center justify-center transition-colors ${
+                className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full border shadow-sm flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
                   likedIds.includes(product.id)
                     ? 'bg-forest-900 border-gold-400 text-gold-300'
                     : 'bg-white/95 border-sand text-forest-700 hover:text-gold-600'
@@ -77,11 +80,11 @@ export const CollectedWorks: React.FC<CollectedWorksProps> = ({
                 </p>
                 <button
                   type="button"
-                  onClick={onNavigateToStudio}
-                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-semibold text-forest-800 hover:text-gold-600"
+                  onClick={() => window.open(buildSimilarDesignWhatsAppUrl(product, window.location.origin), '_blank', 'noopener,noreferrer')}
+                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-semibold text-forest-800 hover:text-gold-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500"
                 >
-                  <Sparkles className="w-3 h-3" />
-                  Enquire for Similar
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Request Similar on WhatsApp
                 </button>
               </figcaption>
             </figure>

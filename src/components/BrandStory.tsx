@@ -1,5 +1,6 @@
 import React from 'react';
 import { Sparkles, Scissors, Gem, Heart, CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
 import { siteConfig } from '../data/siteConfig';
 
 export const BrandStory: React.FC = () => {
@@ -14,9 +15,11 @@ export const BrandStory: React.FC = () => {
         {/* Centered Brand Emblem */}
         <div className="flex flex-col items-center text-center mb-12">
           <div className="w-16 h-16 rounded-full bg-ivory-200 border border-gold-400/50 flex items-center justify-center p-3 mb-4 shadow-sm">
-            <img
+            <Image
               src={siteConfig.brand.logoUrl}
               alt="Pangarkar Prism Monogram"
+              width={128}
+              height={128}
               className="w-full h-full object-contain"
             />
           </div>

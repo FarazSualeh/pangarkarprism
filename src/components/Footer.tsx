@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUp, Instagram, Facebook, Globe, Shield, FileText } from 'lucide-react';
+import { ArrowUp, Instagram, Mail, Globe, Shield, FileText } from 'lucide-react';
+import Image from 'next/image';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { siteConfig } from '../data/siteConfig';
 import { ActiveTab } from '../types';
@@ -49,9 +50,11 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center space-x-3">
               <div className="h-16 flex items-center">
-                <img
+                <Image
                   src={siteConfig.brand.logoUrl}
                   alt={siteConfig.brand.name}
+                  width={256}
+                  height={160}
                   className="h-full w-auto object-contain brightness-105"
                 />
               </div>
@@ -77,13 +80,11 @@ export const Footer: React.FC<FooterProps> = ({
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href={siteConfig.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${siteConfig.contact.email}`}
                 className="w-9 h-9 rounded-full bg-forest-900 border border-forest-700 flex items-center justify-center text-ivory-200 hover:text-gold-400 hover:border-gold-500 transition-colors"
-                aria-label="Facebook"
+                aria-label="Email"
               >
-                <Facebook className="w-4 h-4" />
+                <Mail className="w-4 h-4" />
               </a>
               <a
                 href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, '')}`}

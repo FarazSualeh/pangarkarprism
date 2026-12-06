@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ShoppingBag, Search, Menu, X, ArrowRight, Sparkles } from 'lucide-react';
+import Image from 'next/image';
 import { siteConfig } from '../data/siteConfig';
 import { ActiveTab } from '../types';
 
@@ -135,18 +136,20 @@ export const Header: React.FC<HeaderProps> = ({
                 className="group flex flex-col items-center focus:outline-none text-center py-1"
               >
                 {/* Logo Image */}
-                <div className="relative h-14 sm:h-16 flex items-center justify-center">
-                  <img
+                <div className="relative h-12 w-24 sm:h-16 sm:w-40 flex items-center justify-center">
+                  <Image
                     src={siteConfig.brand.logoUrl}
                     alt={siteConfig.brand.name}
-                    className="h-full w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] filter drop-shadow-sm"
+                    fill
+                    sizes="(max-width: 639px) 96px, 160px"
+                    className="object-contain transition-transform duration-300 group-hover:scale-[1.02] filter drop-shadow-sm"
                   />
                 </div>
               </button>
             </div>
 
             {/* Desktop Right Nav Links & Actions */}
-            <div className="flex items-center space-x-6 text-sm font-medium tracking-wide">
+            <div className="flex items-center space-x-1 sm:space-x-6 text-sm font-medium tracking-wide">
               <nav className="hidden lg:flex items-center space-x-8">
                 <button
                   onClick={() => handleNav('about')}
@@ -224,10 +227,12 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="lg:hidden fixed inset-x-0 top-[112px] bottom-0 bg-ivory-100 z-50 overflow-y-auto border-t border-sand px-6 py-8 flex flex-col justify-between shadow-2xl animate-fade-in">
             <div className="space-y-6">
               <div className="text-center pb-4 border-b border-sand">
-                <img
+                <Image
                   src={siteConfig.brand.logoUrl}
                   alt={siteConfig.brand.name}
-                  className="h-16 mx-auto object-contain mb-2"
+                  width={256}
+                  height={160}
+                  className="h-16 w-auto mx-auto object-contain mb-2"
                 />
                 <p className="text-xs uppercase tracking-widest text-gold-600 font-serif">
                   {siteConfig.brand.tagline}

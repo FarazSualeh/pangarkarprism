@@ -1,7 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Filter, Sparkles, ShoppingBag, Eye, SlidersHorizontal, ArrowUpDown, X } from 'lucide-react';
+import { Search, Filter, Sparkles, ShoppingBag, Eye, X } from 'lucide-react';
+import Image from 'next/image';
 import { Product, ProductCategory, ProductType } from '../types';
 import { productCategories } from '../data/products';
+import { buildSimilarDesignWhatsAppUrl } from '../whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ProductCatalogProps {
   products: Product[];
@@ -93,7 +96,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         </div>
 
         {/* Filter & Control Bar */}
-        <div className="bg-white rounded-xl border border-sand p-4 sm:p-5 shadow-sm mb-8 space-y-4">
+        <div className="bg-white rounded-xl border border-sand p-3 sm:p-5 shadow-sm mb-8 space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             
             {/* Search Input */}
@@ -102,6 +105,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
               <input
                 type="text"
                 placeholder="Search by weave, fabric, silhouette, or name..."
+                aria-label="Search the catalogue"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-9 py-2.5 bg-ivory-100 border border-sand rounded-lg text-sm text-forest-900 placeholder-forest-400 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-all"
@@ -116,69 +120,80 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
               )}
             </div>
 
-            {/* Product Type Filter Pills (Ready-Made vs Customized) */}
-            <div className="flex items-center gap-1.5 p-1 bg-ivory-100 rounded-lg border border-sand self-start sm:self-auto overflow-x-auto max-w-full">
-              <button
-                onClick={() => setSelectedType('all')}
-                className={`px-3.5 py-1.5 text-xs uppercase tracking-wider font-medium rounded transition-all whitespace-nowrap ${
-                  selectedType === 'all'
-                    ? 'bg-forest-900 text-ivory-100 shadow-xs'
-                    : 'text-forest-700 hover:text-gold-600'
-                }`}
-              >
-                All Works ({products.length})
-              </button>
-              <button
-                onClick={() => setSelectedType('ready-made')}
-                className={`px-3.5 py-1.5 text-xs uppercase tracking-wider font-medium rounded transition-all whitespace-nowrap ${
-                  selectedType === 'ready-made'
-                    ? 'bg-forest-900 text-ivory-100 shadow-xs'
-                    : 'text-forest-700 hover:text-gold-600'
-                }`}
-              >
-                Ready-Made
-              </button>
-              <button
-                onClick={() => setSelectedType('customized')}
-                className={`px-3.5 py-1.5 text-xs uppercase tracking-wider font-medium rounded transition-all whitespace-nowrap flex items-center gap-1 ${
-                  selectedType === 'customized'
-                    ? 'bg-gold-500 text-white shadow-xs'
-                    : 'text-forest-700 hover:text-gold-600'
-                }`}
-              >
-                <Sparkles className="w-3 h-3" />
-                <span>Customized</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((open) => !open)}
+              aria-expanded={mobileFiltersOpen}
+              className="sm:hidden inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-sand bg-ivory-100 px-4 text-xs font-semibold uppercase tracking-wider text-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+            >
+              <Filter className="h-4 w-4" />
+              {mobileFiltersOpen ? 'Hide filters' : 'Filters & sort'}
+            </button>
 
-            {/* Sort Dropdown */}
-            <div className="flex items-center space-x-2">
-              <label htmlFor="sortSelect" className="text-xs uppercase tracking-wider text-forest-500 font-medium whitespace-nowrap">
-                Sort:
-              </label>
-              <select
-                id="sortSelect"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-ivory-100 border border-sand text-xs font-medium text-forest-800 rounded-lg px-3 py-2 focus:outline-none focus:border-gold-500 cursor-pointer"
-              >
-                <option value="featured">Featured Collection</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="name">Alphabetical</option>
-              </select>
-            </div>
+            <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} sm:contents`}>
+              {/* Product Type Filter Pills (Ready-Made vs Customized) */}
+              <div className="flex items-center gap-1.5 p-1 bg-ivory-100 rounded-lg border border-sand self-start sm:self-auto overflow-x-auto max-w-full">
+                <button
+                  onClick={() => setSelectedType('all')}
+                  className={`min-h-10 px-3.5 py-1.5 text-xs uppercase tracking-wider font-medium rounded transition-all whitespace-nowrap ${
+                    selectedType === 'all'
+                      ? 'bg-forest-900 text-ivory-100 shadow-xs'
+                      : 'text-forest-700 hover:text-gold-600'
+                  }`}
+                >
+                  All Works ({products.length})
+                </button>
+                <button
+                  onClick={() => setSelectedType('ready-made')}
+                  className={`min-h-10 px-3.5 py-1.5 text-xs uppercase tracking-wider font-medium rounded transition-all whitespace-nowrap ${
+                    selectedType === 'ready-made'
+                      ? 'bg-forest-900 text-ivory-100 shadow-xs'
+                      : 'text-forest-700 hover:text-gold-600'
+                  }`}
+                >
+                  Ready-Made
+                </button>
+                <button
+                  onClick={() => setSelectedType('customized')}
+                  className={`min-h-10 px-3.5 py-1.5 text-xs uppercase tracking-wider font-medium rounded transition-all whitespace-nowrap flex items-center gap-1 ${
+                    selectedType === 'customized'
+                      ? 'bg-gold-500 text-white shadow-xs'
+                      : 'text-forest-700 hover:text-gold-600'
+                  }`}
+                >
+                  <Sparkles className="w-3 h-3" />
+                  <span>Customized</span>
+                </button>
+              </div>
 
+              {/* Sort Dropdown */}
+              <div className="flex items-center space-x-2">
+                <label htmlFor="sortSelect" className="text-xs uppercase tracking-wider text-forest-500 font-medium whitespace-nowrap">
+                  Sort:
+                </label>
+                <select
+                  id="sortSelect"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as any)}
+                  className="min-h-11 bg-ivory-100 border border-sand text-xs font-medium text-forest-800 rounded-lg px-3 py-2 focus:outline-none focus:border-gold-500 cursor-pointer"
+                >
+                  <option value="featured">Featured Collection</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="name">Alphabetical</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           {/* Category Filter Pills */}
-          <div className="pt-3 border-t border-sand/60 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <div className={`${mobileFiltersOpen ? 'flex' : 'hidden'} sm:flex pt-3 border-t border-sand/60 items-center gap-2 overflow-x-auto pb-1 no-scrollbar`}>
             <span className="text-xs uppercase tracking-wider text-forest-400 font-medium mr-1 whitespace-nowrap">
               Categories:
             </span>
             <button
               onClick={() => setSelectedCategory('all')}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`min-h-10 px-3 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
                 selectedCategory === 'all'
                   ? 'bg-forest-800 text-ivory-100'
                   : 'bg-ivory-100 text-forest-700 hover:bg-sand/60 border border-sand'
@@ -190,7 +205,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`min-h-10 px-3 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
                   selectedCategory === cat
                     ? 'bg-forest-800 text-ivory-100'
                     : 'bg-ivory-100 text-forest-700 hover:bg-sand/60 border border-sand'
@@ -203,7 +218,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         </div>
 
         {/* Results Counter & Active Filter Summary */}
-        <div className="flex items-center justify-between mb-6 text-xs text-forest-600">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 text-xs text-forest-600">
           <div>
             Showing <span className="font-semibold text-forest-900">{filteredAndSortedProducts.length}</span> pieces
             {selectedType !== 'all' && (
@@ -253,24 +268,31 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         )}
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
           {filteredAndSortedProducts.map((product) => {
             const isCustom = product.type === 'customized';
             const isSoldOut = product.isSoldOut;
             return (
-              <div
+              <article
                 key={product.id}
-                className="boutique-card rounded-xl overflow-hidden flex flex-col group cursor-pointer"
-                onClick={() => onSelectProduct(product)}
+                className="boutique-card rounded-xl overflow-hidden flex flex-col group"
               >
                 {/* Image Aspect Box */}
-                <div className="relative aspect-[4/5] overflow-hidden bg-ivory-100">
-                  <img
-                    src={product.images[0]}
-                    alt={product.imageAlts?.[0] || product.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
+                <div className="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-ivory-100">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(product)}
+                    aria-label={`View details for ${product.name}`}
+                    className="relative block h-full w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold-500"
+                  >
+                    <Image
+                      src={product.images[0]}
+                      alt={product.imageAlts?.[0] || product.name}
+                      fill
+                      sizes="(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 33vw"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </button>
 
                   {/* Distinction Pill */}
                   <div className="absolute top-3 left-3">
@@ -292,20 +314,18 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
 
                   {/* Category Pill */}
                   <div className="absolute top-3 right-3">
-                    <span className="bg-black/35 backdrop-blur-md text-ivory-100 text-[10px] px-2.5 py-0.5 rounded tracking-wide">
+                    <span className="max-w-[48%] truncate bg-black/35 backdrop-blur-md text-ivory-100 text-[9px] sm:text-[10px] px-2.5 py-0.5 rounded tracking-wide">
                       {product.category}
                     </span>
                   </div>
 
                   {/* Hover Buttons */}
-                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                  <div className="hidden sm:flex absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 items-center justify-center gap-3">
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectProduct(product);
-                      }}
-                      className="px-4 py-2 bg-white text-forest-900 text-xs uppercase tracking-wider font-semibold rounded shadow-md hover:bg-gold-50 flex items-center gap-1.5 transition-colors"
+                      onClick={() => onSelectProduct(product)}
+                      className="px-4 py-2 bg-white text-forest-900 text-xs uppercase tracking-wider font-semibold rounded shadow-md hover:bg-gold-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500 flex items-center gap-1.5 transition-colors"
+                      aria-label={`View details for ${product.name}`}
                     >
                       <Eye className="w-3.5 h-3.5 text-gold-600" />
                       <span>Details</span>
@@ -313,11 +333,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                     {!isCustom && !isSoldOut && (
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onAddToCart(product, product.sizes[0] || 'Standard');
-                        }}
-                        className="px-4 py-2 bg-forest-900 text-ivory-100 text-xs uppercase tracking-wider font-semibold rounded shadow-md hover:bg-forest-800 flex items-center gap-1.5 transition-colors border border-gold-500/40"
+                        onClick={() => onAddToCart(product, product.sizes[0] || 'Standard')}
+                        className="px-4 py-2 bg-forest-900 text-ivory-100 text-xs uppercase tracking-wider font-semibold rounded shadow-md hover:bg-forest-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-300 flex items-center gap-1.5 transition-colors border border-gold-500/40"
                       >
                         <ShoppingBag className="w-3.5 h-3.5 text-gold-400" />
                         <span>Add</span>
@@ -327,10 +344,10 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                 </div>
 
                 {/* Details Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
+                <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Swatches */}
-                    <div className="flex items-center gap-1.5 mb-2.5">
+                    <div className="hidden sm:flex items-center gap-1.5 mb-2.5">
                       {product.colors.map((color, idx) => (
                         <span
                           key={idx}
@@ -344,26 +361,26 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-xl text-forest-900 group-hover:text-gold-600 transition-colors line-clamp-1 mb-1">
+                    <h3 className="font-serif text-sm sm:text-xl text-forest-900 group-hover:text-gold-600 transition-colors line-clamp-2 sm:line-clamp-1 mb-1">
                       {product.name}
                     </h3>
-                    <p className="text-xs text-forest-600 line-clamp-2 leading-relaxed mb-4 font-light">
+                    <p className="hidden sm:block text-xs text-forest-600 line-clamp-2 leading-relaxed mb-4 font-light">
                       {product.shortDescription}
                     </p>
                   </div>
 
                   <div>
                     {/* Lead time notice */}
-                    <div className="text-[11px] text-gold-600 font-medium mb-3 flex items-center gap-1">
+                    <div className="hidden sm:flex text-[11px] text-gold-600 font-medium mb-3 items-center gap-1">
                       <span>•</span>
                       <span>{product.leadTime}</span>
                     </div>
 
                     {/* Price and CTA */}
-                    <div className="pt-3 border-t border-sand/60 flex items-center justify-between">
+                    <div className="pt-2 sm:pt-3 border-t border-sand/60 flex flex-wrap items-center justify-between gap-2">
                       {!isSoldOut ? (
                         <div>
-                          <span className="text-lg font-serif font-semibold text-forest-900">
+                          <span className="text-sm sm:text-lg font-serif font-semibold text-forest-900">
                             {formatPrice(product.price)}
                           </span>
                           {product.originalPrice && (
@@ -372,25 +389,24 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                             </span>
                           )}
                         </div>
-                      ) : <span className="text-xs uppercase tracking-wider text-gold-600 font-semibold">Sold Out</span>}
+                      ) : <span className="text-[10px] sm:text-xs uppercase tracking-wider text-gold-600 font-semibold">Sold Out</span>}
 
                       {isSoldOut ? (
                         <button
                           type="button"
-                          onClick={onNavigateToStudio}
-                          className="text-xs uppercase tracking-wider font-semibold text-gold-600 hover:text-gold-700 flex items-center gap-1"
+                          onClick={() => window.open(buildSimilarDesignWhatsAppUrl(product, window.location.origin), '_blank', 'noopener,noreferrer')}
+                          aria-label={`Request a similar design to ${product.name} on WhatsApp`}
+                          className="text-[9px] sm:text-xs uppercase tracking-normal sm:tracking-wider font-semibold text-gold-600 hover:text-gold-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500 flex items-center gap-1"
                         >
-                          <span>Enquire</span>
-                          <Sparkles className="w-3.5 h-3.5" />
+                          <span className="sm:hidden">Similar Design</span>
+                          <span className="hidden sm:inline">Request Similar Design</span>
+                          <WhatsAppIcon className="h-4 w-4" />
                         </button>
                       ) : isCustom ? (
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onSelectProduct(product);
-                          }}
-                          className="text-xs uppercase tracking-wider font-semibold text-gold-600 hover:text-gold-700 flex items-center gap-1"
+                          onClick={() => onSelectProduct(product)}
+                          className="text-xs uppercase tracking-wider font-semibold text-gold-600 hover:text-gold-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500 flex items-center gap-1"
                         >
                           <span>Customize</span>
                           <Sparkles className="w-3.5 h-3.5" />
@@ -398,11 +414,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                       ) : (
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onAddToCart(product, product.sizes[0] || 'Standard');
-                          }}
-                          className="text-xs uppercase tracking-wider font-semibold text-forest-800 hover:text-gold-600 flex items-center gap-1"
+                          onClick={() => onAddToCart(product, product.sizes[0] || 'Standard')}
+                          className="text-xs uppercase tracking-wider font-semibold text-forest-800 hover:text-gold-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500 flex items-center gap-1"
                         >
                           <span>Add to Bag</span>
                           <ShoppingBag className="w-3.5 h-3.5" />
@@ -411,7 +424,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

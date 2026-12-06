@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Sparkles, Compass, ShieldCheck, HeartHandshake } from 'lucide-react';
+import Image from 'next/image';
 import { siteConfig } from '../data/siteConfig';
 
 interface HeroSectionProps {
@@ -90,11 +91,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {/* Main Editorial Image Card */}
               <div className="relative rounded-xl overflow-hidden shadow-2xl bg-white border border-sand">
                 <div className="aspect-[4/5] overflow-hidden relative">
-                  <img
+                  <Image
                     src="/assets/Red Anarkali.png"
                     alt="Red Anarkali with floral detailing"
+                    fill
                     fetchPriority="high"
-                    className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
+                    sizes="(max-width: 1023px) 100vw, 42vw"
+                    className="object-cover object-center transform hover:scale-105 transition-transform duration-700"
                   />
                   
                   {/* Subtle gradient overlay at bottom */}

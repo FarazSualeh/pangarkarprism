@@ -432,11 +432,6 @@ export const App: React.FC<AppProps> = ({ initialTab = 'home' }) => {
               likedIds={likedIds}
               onToggleLiked={handleToggleLiked}
               onSelectProduct={(product) => setSelectedProduct(product)}
-              onNavigateToStudio={() => {
-                setActiveTab('custom-studio');
-                window.history.pushState({}, '', '/customization');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
             />
             <AnswerSection />
             <CollaborationSection />
@@ -461,11 +456,6 @@ export const App: React.FC<AppProps> = ({ initialTab = 'home' }) => {
             products={productList.filter((product) => likedIds.includes(product.id))}
             onToggleLiked={handleToggleLiked}
             onSelectProduct={(product) => setSelectedProduct(product)}
-            onNavigateToStudio={() => {
-              window.history.pushState({}, '', '/customization');
-              setActiveTab('custom-studio');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
             onExploreCollectedWorks={() => {
               window.history.pushState({}, '', '/');
               setActiveTab('home');

@@ -1,12 +1,14 @@
 import React from 'react';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart } from 'lucide-react';
+import Image from 'next/image';
 import { Product } from '../types';
+import { buildSimilarDesignWhatsAppUrl } from '../whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface LikedWorksProps {
   products: Product[];
   onToggleLiked: (productId: string) => void;
   onSelectProduct: (product: Product) => void;
-  onNavigateToStudio: () => void;
   onExploreCollectedWorks: () => void;
 }
 
@@ -14,7 +16,6 @@ export const LikedWorks: React.FC<LikedWorksProps> = ({
   products,
   onToggleLiked,
   onSelectProduct,
-  onNavigateToStudio,
   onExploreCollectedWorks,
 }) => {
   return (
@@ -48,30 +49,31 @@ export const LikedWorks: React.FC<LikedWorksProps> = ({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
             {products.map((product) => (
               <article key={product.id} className="boutique-card relative rounded-xl overflow-hidden bg-white">
-                <button type="button" onClick={() => onSelectProduct(product)} className="block w-full aspect-[4/5] overflow-hidden bg-ivory-100">
-                  <img src={product.images[0]} alt={product.imageAlts?.[0] || `${product.name} collected work`} loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105" />
+                <button type="button" onClick={() => onSelectProduct(product)} className="relative block w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-ivory-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold-500">
+                  <Image src={product.images[0]} alt={product.imageAlts?.[0] || `${product.name} collected work`} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover object-top transition-transform duration-700 hover:scale-105" />
                 </button>
                 <button
                   type="button"
                   onClick={() => onToggleLiked(product.id)}
-                  className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-forest-900 border border-gold-400 text-gold-300 shadow-sm flex items-center justify-center"
+                  className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-forest-900 border border-gold-400 text-gold-300 shadow-sm flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
                   aria-label="Remove from liked"
                 >
                   <Heart className="w-4 h-4" fill="currentColor" />
                 </button>
-                <div className="p-5 text-center">
-                  <h2 className="font-serif text-xl text-forest-900 mb-1">{product.name}</h2>
+                <div className="p-3 sm:p-5 text-center">
+                  <h2 className="font-serif text-sm sm:text-xl text-forest-900 mb-1">{product.name}</h2>
                   <p className="text-xs uppercase tracking-wider font-semibold text-gold-600 mb-4">Sold Out</p>
                   <button
                     type="button"
-                    onClick={onNavigateToStudio}
-                    className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-forest-800 hover:text-gold-600"
+                    onClick={() => window.open(buildSimilarDesignWhatsAppUrl(product, window.location.origin), '_blank', 'noopener,noreferrer')}
+                    aria-label={`Request a similar design to ${product.name} on WhatsApp`}
+                    className="inline-flex items-center gap-2 text-[10px] sm:text-xs uppercase tracking-normal sm:tracking-wider font-semibold text-forest-800 hover:text-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Enquire for Similar
+                    <WhatsAppIcon className="h-4 w-4" />
+                    Similar Design
                   </button>
                 </div>
               </article>

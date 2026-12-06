@@ -9,13 +9,12 @@ export const siteConfig = {
   contact: {
     whatsapp: '9892924721',
     whatsappMessage: 'Hello Pangarkar Prism Boutique, I am interested in inquiring about your boutique collections and bespoke services.',
-    email: '',
+    email: 'pangarkarprism@gmail.com',
     hours: 'Monday – Saturday: 10:30 AM – 8:30 PM IST (by appointment)',
   },
   social: {
     instagram: 'https://instagram.com/pangarkarprism',
     pinterest: 'https://pinterest.com/pangarkarprism',
-    facebook: 'https://facebook.com/pangarkarprism',
   },
   announcement: {
     message: 'Complimentary Bespoke Consultation • Insured Worldwide Delivery • Handcrafted with Precision',

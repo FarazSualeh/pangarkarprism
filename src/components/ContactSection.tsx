@@ -79,7 +79,13 @@ export const ContactSection: React.FC = () => {
                     Direct Email
                   </h4>
                   <p className="text-xs sm:text-sm text-forest-600 font-light">
-                    {siteConfig.contact.email || 'Official email coming soon'}
+                    {siteConfig.contact.email ? (
+                      <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-gold-600">
+                        {siteConfig.contact.email}
+                      </a>
+                    ) : (
+                      'Official email coming soon'
+                    )}
                   </p>
                 </div>
               </div>
