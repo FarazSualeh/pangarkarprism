@@ -249,6 +249,8 @@ const workDetails: Array<{
   },
 ];
 
+const featuredWorkIndexes = new Set([1, 2, 4, 5, 7, 9]);
+
 export const products: Product[] = workDetails.map((work, index) => {
   const number = String(index + 1).padStart(2, '0');
   return {
@@ -269,7 +271,7 @@ export const products: Product[] = workDetails.map((work, index) => {
       'Available for inspiration and bespoke recreation',
     ],
     fabricCare: ['Care details vary by commissioned piece'],
-    isFeatured: index < 6,
+    isFeatured: featuredWorkIndexes.has(index),
     isSoldOut: true,
     imageAlts: [work.imageAlt, ...(work.additionalImageAlts || [])],
   };

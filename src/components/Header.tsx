@@ -51,6 +51,15 @@ export const Header: React.FC<HeaderProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleReviewLink = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileMenuOpen(false);
+    if (window.location.pathname !== '/') return;
+
+    event.preventDefault();
+    window.history.pushState(null, '', '#customer-reviews');
+    document.getElementById('customer-reviews')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <>
       {/* Top Luxury Announcement Bar */}
@@ -161,6 +170,13 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   About Us
                 </button>
+                <a
+                  href="/#customer-reviews"
+                  onClick={handleReviewLink}
+                  className="border-b-2 border-transparent pb-1 text-xs uppercase tracking-wider text-forest-700 transition-colors hover:text-gold-600"
+                >
+                  Customer Reviews
+                </a>
                 <button
                   onClick={() => handleNav('contact')}
                   className={`transition-colors uppercase tracking-wider text-xs pb-1 border-b-2 ${
@@ -281,6 +297,17 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   Brand Story & Heritage
                 </button>
+                <a
+                  href="/#customer-reviews"
+                  onClick={handleReviewLink}
+                  className={`py-2 text-base uppercase tracking-wider font-medium ${
+                    window.location.hash === '#customer-reviews'
+                      ? 'text-gold-600 font-semibold'
+                      : 'text-forest-800'
+                  }`}
+                >
+                  Customer Reviews
+                </a>
                 <button
                   onClick={() => handleNav('contact')}
                   className={`text-base uppercase tracking-wider py-2 font-medium ${

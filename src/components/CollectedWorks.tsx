@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart } from 'lucide-react';
+import { ArrowRight, Heart } from 'lucide-react';
 import Image from 'next/image';
 import { Product } from '../types';
 import { buildSimilarDesignWhatsAppUrl } from '../whatsapp';
@@ -10,6 +10,7 @@ interface CollectedWorksProps {
   likedIds: string[];
   onToggleLiked: (productId: string) => void;
   onSelectProduct: (product: Product) => void;
+  onNavigateToCatalogue: () => void;
 }
 
 export const CollectedWorks: React.FC<CollectedWorksProps> = ({
@@ -17,6 +18,7 @@ export const CollectedWorks: React.FC<CollectedWorksProps> = ({
   likedIds,
   onToggleLiked,
   onSelectProduct,
+  onNavigateToCatalogue,
 }) => {
   return (
     <section className="py-16 sm:py-24 bg-ivory-100 border-y border-sand/70">
@@ -89,6 +91,17 @@ export const CollectedWorks: React.FC<CollectedWorksProps> = ({
               </figcaption>
             </figure>
           ))}
+        </div>
+
+        <div className="mt-14 text-center">
+          <button
+            type="button"
+            onClick={onNavigateToCatalogue}
+            className="inline-flex items-center gap-3 rounded border border-gold-500/70 bg-ivory-100 px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest-900 shadow-sm transition-all duration-300 hover:bg-forest-900 hover:text-ivory-100"
+          >
+            <span>Explore Complete Catalogue</span>
+            <ArrowRight className="h-4 w-4 text-gold-500" />
+          </button>
         </div>
       </div>
     </section>

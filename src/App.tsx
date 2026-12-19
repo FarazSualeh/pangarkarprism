@@ -21,6 +21,7 @@ import { AdminPortal } from './components/AdminPortal';
 import { CollectedWorks } from './components/CollectedWorks';
 import { LikedWorks } from './components/LikedWorks';
 import { AnswerSection } from './components/AnswerSection';
+import { CustomerReviews } from './components/CustomerReviews';
 
 import { products as defaultProducts } from './data/products';
 import { siteConfig as defaultSiteConfig } from './data/siteConfig';
@@ -325,6 +326,16 @@ export const App: React.FC<AppProps> = ({ initialTab = 'home' }) => {
   };
 
   const totalCartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const homeCollectedWorks = [
+    ...productList
+      .filter((product) => product.isSoldOut && !product.isFeatured)
+      .slice(0, 6),
+    ...productList.filter(
+      (product) =>
+        product.name === 'Cream Floral Printed Straight Kurta Set' ||
+        product.name === 'Pearl and Tassel Bridal Bangles'
+    ),
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory-200 text-forest font-sans selection:bg-gold-200 selection:text-forest-900 relative">
@@ -427,11 +438,18 @@ export const App: React.FC<AppProps> = ({ initialTab = 'home' }) => {
               }}
             />
 
+            <CustomerReviews />
+
             <CollectedWorks
-              products={productList.filter((product) => product.isSoldOut)}
+              products={homeCollectedWorks}
               likedIds={likedIds}
               onToggleLiked={handleToggleLiked}
               onSelectProduct={(product) => setSelectedProduct(product)}
+              onNavigateToCatalogue={() => {
+                setCatalogueTypeFilter('all');
+                setActiveTab('catalogue');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             />
             <AnswerSection />
             <CollaborationSection />

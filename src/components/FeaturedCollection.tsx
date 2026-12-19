@@ -20,8 +20,12 @@ export const FeaturedCollection: React.FC<FeaturedCollectionProps> = ({
 }) => {
   const [filterType, setFilterType] = useState<'all' | ProductType>('all');
 
-  // Filter products by type for featured tabs
-  const filteredProducts = products.filter((p) => {
+  // Keep the homepage curated to the six featured works; the full catalogue
+  // remains available through the Explore Complete Catalogue CTA.
+  const featuredProducts = products.filter((product) => product.isFeatured);
+
+  // Filter featured products by type for the featured tabs.
+  const filteredProducts = featuredProducts.filter((p) => {
     if (filterType === 'all') return true;
     return p.type === filterType;
   });
