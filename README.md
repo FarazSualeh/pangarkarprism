@@ -1,9 +1,13 @@
 # Pangarkar Prism Boutique
 
-Pangarkar Prism Boutique is a responsive Next.js fashion platform for collected work, bespoke enquiries, customization, and WhatsApp concierge communication.
+Pangarkar Prism Boutique is a responsive Next.js fashion platform for curated collections, collected work, customer reviews, bespoke enquiries, customization, and WhatsApp concierge communication.
 
 ## Features
 
+- Curated homepage featuring six featured creations.
+- Eight-image Collected Works preview with a complete catalogue CTA.
+- Customer Reviews section with a manual, touch-friendly carousel.
+- Full collected-work catalogue with category and featured filters.
 - Collected works portfolio with Sold Out status.
 - Personal liked-work board stored in the visitor's browser.
 - Bespoke customization studio.
@@ -15,14 +19,14 @@ Pangarkar Prism Boutique is a responsive Next.js fashion platform for collected 
 - Unsaved-change warnings and deletion undo.
 - Persistent bespoke enquiry inbox.
 - SEO metadata, canonical URLs, structured data, robots.txt, and sitemap.xml.
-- Mobile-first responsive layouts and descriptive image alt text.
+- Mobile-first responsive layouts, swipe navigation, keyboard controls, and descriptive image alt text.
 
 ## Public routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Home and collected work showcase |
-| `/catalogue` | Collected fashion catalogue |
+| `/` | Curated homepage, customer reviews, and collected-work preview |
+| `/catalogue` | Complete collected fashion catalogue |
 | `/customization` | Bespoke customization studio |
 | `/liked` | Visitor liked-work board |
 | `/about` | Brand philosophy and craft story |
@@ -96,14 +100,14 @@ For production HTTPS, configure a trusted reverse proxy or platform certificate.
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 20.9 or newer (required by Next.js 16)
 - npm
 - Persistent writable filesystem for the disk-backed implementation
 
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
