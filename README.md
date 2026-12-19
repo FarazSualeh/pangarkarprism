@@ -34,6 +34,7 @@ Pangarkar Prism Boutique is a responsive Next.js fashion platform for curated co
 | `/robots.txt` | Search crawler rules |
 | `/sitemap.xml` | Public sitemap |
 
+
 ## Owner administration
 
 Open owner mode through:
