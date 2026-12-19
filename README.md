@@ -126,7 +126,7 @@ npm start
 Set:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.example
+NEXT_PUBLIC_SITE_URL=https://pangarkarprism.vercel.app
 # Set to true only when x-forwarded-for/x-real-ip are written by your trusted reverse proxy.
 TRUST_PROXY=true
 ```

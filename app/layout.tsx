@@ -2,8 +2,14 @@ import type { Metadata, Viewport } from 'next';
 import '../src/index.css';
 import { siteConfig } from '../src/data/siteConfig';
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://pangarkarprism.vercel.app'
+    : 'http://localhost:3000');
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Pangarkar Prism Boutique | Tradition • Craft • Contemporary',
     template: '%s | Pangarkar Prism Boutique',
