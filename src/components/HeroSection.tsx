@@ -96,6 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     alt="Red Anarkali with floral detailing"
                     fill
                     fetchPriority="high"
+                    loading="eager"
                     sizes="(max-width: 1023px) 100vw, 42vw"
                     className="object-cover object-center transform hover:scale-105 transition-transform duration-700"
                   />

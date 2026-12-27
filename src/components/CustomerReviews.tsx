@@ -11,28 +11,38 @@ const reviews = [
   { src: '/assets/Review4.png', alt: 'Customer review screenshot 4' },
   { src: '/assets/Review5.png', alt: 'Customer review screenshot 5' },
   { src: '/assets/Review6.png', alt: 'Customer review screenshot 6' },
+  { src: '/assets/Review7.png', alt: 'Customer review screenshot 7' },
+  { src: '/assets/Review8.png', alt: 'Customer review screenshot 8' },
+  { src: '/assets/Review9.png', alt: 'Customer review screenshot 9' },
+  { src: '/assets/Review10.png', alt: 'Customer review screenshot 10' },
+  { src: '/assets/Review11.png', alt: 'Customer review screenshot 11' },
 ];
 
 export const CustomerReviews: React.FC = () => {
   const trackRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    startScrollLeft: number;
+    startIndex: number;
+    direction: 'horizontal' | 'vertical' | null;
+  } | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const goToSlide = (index: number) => {
     const track = trackRef.current;
     if (!track) return;
 
-    const boundedIndex = Math.max(0, Math.min(index, reviews.length - 1));
-    const slide = track.children[boundedIndex] as HTMLElement | undefined;
+    const wrappedIndex = ((index % reviews.length) + reviews.length) % reviews.length;
+    const slide = track.children[wrappedIndex] as HTMLElement | undefined;
     if (!slide) return;
 
-    setCurrentIndex(boundedIndex);
+    setCurrentIndex(wrappedIndex);
     track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
   };
 
-  const handleScroll = () => {
-    const track = trackRef.current;
-    if (!track) return;
-
+  const getNearestSlideIndex = (track: HTMLDivElement) => {
     let nearestIndex = 0;
     let nearestDistance = Number.POSITIVE_INFINITY;
 
@@ -44,7 +54,75 @@ export const CustomerReviews: React.FC = () => {
       }
     });
 
-    setCurrentIndex(nearestIndex);
+    return nearestIndex;
+  };
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    setCurrentIndex(getNearestSlideIndex(track));
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse') return;
+
+    const track = trackRef.current;
+    if (!track) return;
+
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startScrollLeft: track.scrollLeft,
+      startIndex: currentIndex,
+      direction: null,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const track = trackRef.current;
+    if (!drag || drag.pointerId !== event.pointerId || !track) return;
+
+    const deltaX = event.clientX - drag.startX;
+    const deltaY = event.clientY - drag.startY;
+
+    if (!drag.direction && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 8) {
+      drag.direction =
+        Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
+    }
+
+    if (drag.direction === 'horizontal') {
+      event.preventDefault();
+      track.scrollLeft = drag.startScrollLeft - deltaX;
+    }
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const track = trackRef.current;
+    if (!drag || drag.pointerId !== event.pointerId || !track) return;
+
+    const deltaX = event.clientX - drag.startX;
+    const swipeThreshold = 45;
+
+    if (drag.direction === 'horizontal') {
+      if (drag.startIndex === reviews.length - 1 && deltaX < -swipeThreshold) {
+        goToSlide(0);
+      } else if (drag.startIndex === 0 && deltaX > swipeThreshold) {
+        goToSlide(reviews.length - 1);
+      } else {
+        goToSlide(getNearestSlideIndex(track));
+      }
+    }
+
+    dragRef.current = null;
+  };
+
+  const handlePointerCancel = () => {
+    dragRef.current = null;
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -90,7 +168,11 @@ export const CustomerReviews: React.FC = () => {
             tabIndex={0}
             onKeyDown={handleKeyDown}
             onScroll={handleScroll}
-            className="flex touch-pan-x snap-x snap-mandatory items-start gap-4 overflow-x-auto overscroll-x-contain px-4 pb-6 scrollbar-hide sm:gap-6 sm:px-6"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerCancel}
+            className="flex touch-pan-y snap-x snap-mandatory items-start gap-4 overflow-x-auto overscroll-x-contain px-4 pb-6 scrollbar-hide sm:gap-6 sm:px-6"
           >
             {reviews.map((review, index) => (
               <article
@@ -114,8 +196,7 @@ export const CustomerReviews: React.FC = () => {
           <button
             type="button"
             onClick={() => goToSlide(currentIndex - 1)}
-            disabled={currentIndex === 0}
-            className="absolute left-0 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-full border border-sand bg-white/95 p-3 text-forest-800 shadow-lg transition hover:border-gold-500 hover:text-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 disabled:cursor-not-allowed disabled:opacity-35 md:flex"
+            className="absolute left-0 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-full border border-sand bg-white/95 p-3 text-forest-800 shadow-lg transition hover:border-gold-500 hover:text-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 md:flex"
             aria-label="Previous customer review"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -124,8 +205,7 @@ export const CustomerReviews: React.FC = () => {
           <button
             type="button"
             onClick={() => goToSlide(currentIndex + 1)}
-            disabled={currentIndex === reviews.length - 1}
-            className="absolute right-0 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-full border border-sand bg-white/95 p-3 text-forest-800 shadow-lg transition hover:border-gold-500 hover:text-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 disabled:cursor-not-allowed disabled:opacity-35 md:flex"
+            className="absolute right-0 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-full border border-sand bg-white/95 p-3 text-forest-800 shadow-lg transition hover:border-gold-500 hover:text-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 md:flex"
             aria-label="Next customer review"
           >
             <ChevronRight className="h-5 w-5" />
